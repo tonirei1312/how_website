@@ -24,4 +24,4 @@ npm run build    # fertige Seite in dist/
 - Preis: Booklet 8.799 € / Paar, alte Seite „upon request“.
 - Formulare schicken vorerst per `mailto:`. Für Newsletter und Kontakt einen Dienst anbinden.
 - Impressum und Datenschutz von der alten Seite übernehmen.
-- Hosting: Cloudflare Pages (Build `npm run build`, Ausgabe `dist`).
+- Hosting: Cloudflare Workers (Static Assets), Konfiguration in `wrangler.jsonc`. Build `npm run build`, Ausgabe `dist`.
