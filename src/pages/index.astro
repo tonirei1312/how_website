@@ -1,530 +1,484 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, roomie } from '../data/site';
+import Dots from '../components/Dots.astro';
+import { site, roomie, about } from '../data/site';
 
-const scale = Array.from({ length: 11 }, (_, i) => (100 - i * 5).toFixed(1));
-
-const studio = [
-  { img: 'horns-stacked', alt: 'Three concrete horns stacked on top of each other' },
-  { img: 'roomie-red-hand', alt: 'A hand placing the concrete horn on a red Roomie' },
-  { img: 'roomie-stack', alt: 'Four Roomie enclosures stacked: grey, white, red and black' },
-  { img: 'horn-dark', alt: 'A concrete horn in the dark' },
-  { img: 'roomie-grey-stand', alt: 'Roomie in grey on its steel stand' },
-  { img: 'roomie-white-studio', alt: 'Roomie in white in the studio' },
-];
+const ticks = Array.from({ length: 42 });
 ---
 
 <Base>
-  <!-- Hero -->
-  <section class="hero wrap" aria-labelledby="hero-title">
-    <div class="hero-text">
-      <span class="corner tl diamond" aria-hidden="true"></span>
-      <h1 id="hero-title">
-        <span class="hero-mark">H.O.W</span>
-        <span class="hero-name">House of Worship</span>
-      </h1>
-      <p class="label hero-claim">{site.claim}</p>
-      <p class="body hero-lead">We make speakers that help you focus on what matters. Roomie is here.</p>
-      <a class="btn" href="#roomie">Meet Roomie <span aria-hidden="true">↓</span></a>
-    </div>
-    <figure class="photo hero-photo">
+  <!-- Titel -->
+  <section id="title" class="hero">
+    <picture>
+      <source media="(max-width: 809px)" srcset="/images/hero-sm.webp" />
       <img
-        src="/images/roomie-white.webp"
-        srcset="/images/roomie-white-sm.webp 900w, /images/roomie-white.webp 1800w"
-        sizes="(max-width: 860px) 100vw, 50vw"
-        alt="Roomie in white with its concrete horn, standing in a grey studio"
+        class="hero-img"
+        src="/images/hero.webp"
+        alt="Person laying on the floor listening to Music with House of Worship soundsystem"
         fetchpriority="high"
       />
-    </figure>
-    <ol class="scale" aria-hidden="true">
-      {scale.map((n) => <li>{n}</li>)}
-    </ol>
+    </picture>
+    <h1 class="hero-logo">
+      <img src="/images/logo-white.webp" alt="H.O.W – House of Worship" />
+    </h1>
+    <Dots rows={[3, 2, 3]} color="white" />
   </section>
 
-  <!-- 01 Roomie -->
-  <section id="roomie" class="section" aria-labelledby="roomie-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="roomie-title" class="headline">Roomie</h2>
-        <span class="num">01</span>
-      </div>
+  <!-- PRODUCT -->
+  <div id="product" class="band">
+    <h2>PRODUCT</h2>
+    <Dots rows={[3]} />
+  </div>
 
-      <div class="split">
-        <div>
-          <p class="label muted">{roomie.kind}</p>
-          <div class="body">
-            {roomie.intro.map((p) => <p>{p}</p>)}
-          </div>
-          <div class="actions">
-            <a class="btn" href="#explore">Explore in 3D</a>
-            <a class="btn" href="#contact">Ask about Roomie</a>
-          </div>
-        </div>
-        <figure class="photo ratio-wide">
-          <img
-            src="/images/roomie-red-pair-sm.webp"
-            srcset="/images/roomie-red-pair-sm.webp 900w, /images/roomie-red-pair.webp 1800w"
-            sizes="(max-width: 860px) 100vw, 50vw"
-            alt="A pair of red Roomies with white concrete horns"
-            loading="lazy"
-          />
-        </figure>
+  <section class="roomie">
+    <Dots rows={[3, 3, 3, 3, 3]} />
+    <div class="roomie-top">
+      <div class="roomie-grid">
+        <img src="/images/roomie-black-sm.webp" alt="House of Worship Speaker called Roomie in black colorway" />
+        <img src="/images/horn-detail-sm.webp" alt="Concrete Horn Detail of House of Worship Speaker called Roomie" loading="lazy" />
+        <img src="/images/stand-detail-sm.webp" alt="Speaker Stand Detail of House of Worship Soundbox called Roomie" loading="lazy" />
+        <img src="/images/cable-detail-sm.webp" alt="Detail of House of Worship Speaker called Roomie" loading="lazy" />
       </div>
-
-      <!-- Interactive model (Roomie demo) -->
-      <div id="explore" class="explore">
-        <div class="explore-head">
-          <span class="label">Explore</span>
-          <span class="label muted">Drag to rotate · choose colors · press play</span>
-        </div>
-        <div class="explore-frame">
-          <iframe
-            src={site.demoUrl}
-            title="Interactive 3D model of Roomie"
-            loading="lazy"
-            allow="autoplay; fullscreen"
-          ></iframe>
-        </div>
-        <a class="explore-link" href={site.demoUrl} target="_blank" rel="noopener">Open full screen ↗</a>
-      </div>
-
-      <!-- Colors -->
-      <div class="colors">
-        <div class="sub-head">
-          <h3 class="label">Colors</h3>
-          <span class="label muted">Valchromat</span>
-        </div>
-        <ul class="color-grid">
-          {
-            roomie.colors.map((c) => (
-              <li>
-                <figure class="photo">
-                  <img src={`/images/${c.img}-sm.webp`} alt={`Roomie in ${c.name.toLowerCase()}`} loading="lazy" />
-                </figure>
-                <span class="label">{c.name}</span>
-              </li>
-            ))
-          }
-        </ul>
-        <p class="muted small">More colors on request.</p>
-      </div>
-
-      <!-- Datasheet -->
-      <div class="specs">
-        <div class="sub-head">
-          <h3 class="label">Datasheet</h3>
-          <span class="label muted">Roomie</span>
-        </div>
-        <dl>
-          {
-            roomie.specs.map(([k, v], i) => (
-              <div class="row">
-                <dt>{k}</dt>
-                <dd>{v}</dd>
-                <span class="row-num">{String(i + 1).padStart(2, '0')}</span>
-              </div>
-            ))
-          }
-          <div class="row">
-            <dt>Price</dt>
-            <dd>{roomie.price}</dd>
-            <span class="row-num">{String(roomie.specs.length + 1).padStart(2, '0')}</span>
-          </div>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <!-- 02 About -->
-  <section id="about" class="section" aria-labelledby="about-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="about-title" class="headline">The art of taking time</h2>
-        <span class="num">02</span>
-      </div>
-      <div class="split">
-        <figure class="photo ratio-tall">
-          <img
-            src="/images/roomie-black-pair-sm.webp"
-            srcset="/images/roomie-black-pair-sm.webp 900w, /images/roomie-black-pair.webp 1800w"
-            sizes="(max-width: 860px) 100vw, 50vw"
-            alt="A black Roomie in the studio, a person passing by in motion blur"
-            loading="lazy"
-          />
-        </figure>
-        <div>
-          <p class="label muted">H.O.W is a brand dedicated to sound &amp; listening</p>
-          <div class="body">
-            <p>
-              A House of Worship inspires spiritual experiences through rituals and practices. Similarly, we believe music
-              and sound can create powerful emotional connections. We design spaces and objects that bring these
-              meaningful experiences into everyday life.
-            </p>
-            <p>Great sound does not save the world but makes it better still.</p>
-            <p>
-              Our sound originates in the electronic music festival. Vibrant, holographic, and large. Everything sounds
-              great on it, but we design for the music of today.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <blockquote class="statement">
-        <p>We believe that to truly take time, we must lower the barriers to entry.</p>
-        <p>The easier the access, the more often presence becomes habit.</p>
-      </blockquote>
-    </div>
-  </section>
-
-  <!-- 03 Studio -->
-  <section id="studio" class="section" aria-labelledby="studio-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="studio-title" class="headline">In the studio</h2>
-        <span class="num">03</span>
-      </div>
-      <p class="body studio-lead">A concrete horn, a Valchromat enclosure, a slender stand. A few of them, and a lot of light.</p>
-      <ul class="gallery">
-        {
-          studio.map((s) => (
-            <li>
-              <figure class="photo">
-                <img src={`/images/${s.img}-sm.webp`} alt={s.alt} loading="lazy" />
-              </figure>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <!-- 04 Listening -->
-  <section id="listening" class="section" aria-labelledby="listening-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="listening-title" class="headline">Listening sessions</h2>
-        <span class="num">04</span>
-      </div>
-      <div class="split">
-        <div>
-          <div class="body">
-            <p>Roomie is best heard in a room, with a little time.</p>
-            <p>
-              We are planning a pop-up with listening evenings. One song from each guest, played in full, on a pair of
-              Roomies. Take off your shoes and come in.
-            </p>
-            <p class="muted">Leave your email and we’ll let you know when and where.</p>
-          </div>
-          <form class="newsletter" action={`mailto:${site.email}?subject=Newsletter`} method="post" enctype="text/plain">
-            <label for="nl-email" class="label">Email</label>
-            <div class="nl-row">
-              <input id="nl-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" />
-              <button class="btn" type="submit">Subscribe</button>
-            </div>
-            <p class="muted small">By subscribing, you accept our <a href="/datenschutz">privacy policy</a>.</p>
-          </form>
-        </div>
-        <figure class="photo ratio-wide">
-          <img
-            src="/images/roomie-white-studio-sm.webp"
-            alt="Roomie in white on its stand, people standing around it"
-            loading="lazy"
-          />
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- 05 Contact -->
-  <section id="contact" class="section" aria-labelledby="contact-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="contact-title" class="headline">Contact</h2>
-        <span class="num">05</span>
-      </div>
-      <div class="split">
-        <div class="body">
-          <p>Questions about Roomie, a visit to the studio, or just a song you think we should hear. Write us.</p>
+      <div class="roomie-text">
+        <img class="watermark hands-sun" src="/images/hands-sun.webp" alt="" loading="lazy" />
+        <div class="copy">
+          <p>{roomie.name}</p>
           <p>
-            <a href={`mailto:${site.email}`}>{site.email}</a><br />
-            <a href={`https://www.instagram.com/${site.instagram}/`} rel="noopener">@{site.instagram}</a>
+            {roomie.intro[0]}<br />
+            {roomie.intro[1]}
           </p>
+          <p>Technical Features:</p>
+          <ul>
+            {roomie.features.map((f) => <li>{f}</li>)}
+          </ul>
+          <p>Price:</p>
+          <p>{roomie.price}</p>
         </div>
-        <form class="contact" action={`mailto:${site.email}`} method="post" enctype="text/plain">
-          <label>
-            <span class="label">Name</span>
-            <input name="name" type="text" autocomplete="name" required />
-          </label>
-          <label>
-            <span class="label">Email</span>
-            <input name="email" type="email" autocomplete="email" required />
-          </label>
-          <label>
-            <span class="label">Message</span>
-            <textarea name="message" rows="5" required></textarea>
-          </label>
-          <button class="btn" type="submit">Send</button>
-        </form>
       </div>
     </div>
+    <div class="roomie-wide">
+      <picture>
+        <source media="(max-width: 809px)" srcset="/images/roomie-room-sm.webp" />
+        <img src="/images/roomie-room.webp" alt="Front view of House of Worship Speaker in a room" loading="lazy" />
+      </picture>
+    </div>
+  </section>
+
+  <!-- EXPLORE: 3D-Modell und interaktive technische Zeichnungen -->
+  <div id="explore" class="band">
+    <h2>EXPLORE</h2>
+    <Dots rows={[3]} />
+  </div>
+
+  <section class="explore">
+    <Dots rows={[3, 3]} />
+    <div class="explore-frame">
+      <iframe
+        src={site.demoUrl}
+        title="Roomie in 3D with interactive technical drawings"
+        loading="lazy"
+        allow="autoplay; fullscreen"
+      ></iframe>
+    </div>
+  </section>
+
+  <!-- ABOUT US -->
+  <div id="about-us" class="band">
+    <h2>ABOUT US</h2>
+    <Dots rows={[3]} />
+  </div>
+
+  <section class="about">
+    <Dots rows={[3, 3, 3]} />
+    <div class="about-figure">
+      <div class="about-box">
+        <img src="/images/about.webp" alt="Person walking in front of two House of Worship speaker" loading="lazy" />
+        <div class="lines" aria-hidden="true">
+          <div class="diag"></div>
+          <div class="diag"></div>
+          <div class="hline mid"></div>
+          <div class="circle big"></div>
+          <div class="circle small"></div>
+          <div class="ticks">{ticks.map(() => <i />)}</div>
+        </div>
+        <div class="about-words">
+          <p>HOUSE OF WORSHIP</p>
+          <p>H.O.W IS<br />A BRAND<br />DEDICATED<br />TO SOUND &amp;<br />LISTENING</p>
+          <p>THE ART OF TAKING TIME</p>
+        </div>
+      </div>
+    </div>
+    <div class="about-text">
+      <img class="watermark hands-halo" src="/images/hands-halo.webp" alt="" loading="lazy" />
+      {about.map((p) => <p>{p}</p>)}
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <div id="contact" class="band dark">
+    <h2>CONTACT</h2>
+    <Dots rows={[3]} color="white" />
+  </div>
+
+  <section class="contact dark">
+    <Dots rows={[3, 3, 3]} color="white" />
+    <form action={`mailto:${site.email}`} method="post" enctype="text/plain">
+      <label>
+        <span>Name</span>
+        <input type="text" name="Name" placeholder="Jane Smith" autocomplete="name" />
+      </label>
+      <label>
+        <span>Email</span>
+        <input type="email" name="Email" placeholder="jane@example.com" autocomplete="email" required />
+      </label>
+      <label>
+        <span>Write us</span>
+        <textarea name="Message" placeholder="Hello" rows="6"></textarea>
+      </label>
+      <label class="check">
+        <input type="checkbox" name="Newsletter" />
+        <span>Subscribe to our Newsletter</span>
+      </label>
+      <button type="submit">Submit</button>
+      <p class="note">By sending this form, you acknowledge our <a href="/privacy">privacy policy</a></p>
+    </form>
   </section>
 </Base>
 
 <style>
-  /* Hero */
+  /* Titel */
   .hero {
     position: relative;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: clamp(28px, 5vw, 80px);
-    align-items: end;
-    padding-top: clamp(40px, 6vw, 80px);
-    padding-bottom: clamp(40px, 6vw, 80px);
-    padding-right: calc(var(--gutter) + 44px);
+    height: 100vh;
+    overflow: hidden;
   }
-  .hero-text {
-    position: relative;
-    padding-top: 28px;
-  }
-  .corner.tl {
+  .hero-img {
     position: absolute;
-    top: 0;
-    left: 0;
+    inset: 0;
+    object-position: 69.4% 56.8%;
+    filter: brightness(0.9);
   }
-  h1 {
-    margin: 0 0 28px;
-    font-weight: 500;
-  }
-  .hero-mark {
-    display: block;
-    font-size: clamp(88px, 14vw, 220px);
-    line-height: 0.85;
-    letter-spacing: -0.045em;
-  }
-  .hero-name {
-    display: block;
-    font-size: clamp(30px, 4vw, 58px);
-    letter-spacing: -0.02em;
-    margin-top: 12px;
-  }
-  .hero-claim {
-    margin: 0 0 18px;
-  }
-  .hero-lead {
-    margin: 0 0 28px;
-  }
-  .hero-photo {
-    aspect-ratio: 3 / 4;
-  }
-  .scale {
+  .hero-logo {
     position: absolute;
-    right: var(--gutter);
-    top: clamp(40px, 6vw, 80px);
-    bottom: clamp(40px, 6vw, 80px);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--muted);
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    aspect-ratio: 1.64057;
+    transform: translate(-50%, -50%);
+    z-index: 1;
   }
-  @media (max-width: 860px) {
-    .hero {
-      grid-template-columns: 1fr;
-      padding-right: var(--gutter);
-    }
-    .scale {
-      display: none;
-    }
+  .hero-logo img {
+    object-fit: contain;
   }
 
-  .actions {
+  /* Roomie: zwei Bildschirmhöhen, oben Raster + Text, unten ein großes Bild */
+  .roomie {
+    position: relative;
+    height: 200vh;
+    padding: var(--gap);
     display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 12px;
+    flex-direction: column;
+    gap: var(--gap);
   }
-  .ratio-wide {
-    aspect-ratio: 4 / 3;
+  .roomie-top,
+  .roomie-wide {
+    flex: 1 0 0;
+    min-height: 0;
   }
-  .ratio-tall {
-    aspect-ratio: 3 / 4;
+  .roomie-top {
+    display: flex;
+    gap: var(--gap);
   }
-  .small {
-    font-size: 15px;
+  .roomie-grid {
+    flex: 1 0 0;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(50px, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: var(--gap);
+  }
+  .roomie-text {
+    position: relative;
+    flex: 1 0 0;
+    min-width: 0;
+  }
+  .roomie-text .copy {
+    position: relative;
+    z-index: 1;
+  }
+  ul {
+    padding-left: 1.3em;
+    font-feature-settings: var(--features);
+  }
+  .roomie-wide img {
+    object-position: 45.5% 34.6%;
+  }
+  .watermark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: auto;
+    max-height: 100%;
+    object-fit: contain;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .hands-sun {
+    opacity: 0.05;
+  }
+  .hands-halo {
+    opacity: 0.08;
   }
 
   /* Explore */
   .explore {
-    margin-top: clamp(56px, 8vw, 110px);
-  }
-  .explore-head,
-  .sub-head {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    padding-bottom: 12px;
-    border-bottom: 1px dotted var(--muted);
-    margin: 0 0 20px;
-  }
-  .sub-head h3 {
-    margin: 0;
-    font-weight: 400;
+    position: relative;
+    height: 100vh;
+    padding: var(--gap);
   }
   .explore-frame {
     position: relative;
-    aspect-ratio: 16 / 10;
-    border: 1px solid var(--line);
-    background: #ecebe6;
+    z-index: 4;
+    height: 100%;
+    border: 1px solid #000;
   }
-  .explore-frame iframe {
-    position: absolute;
-    inset: 0;
+  iframe {
+    display: block;
     width: 100%;
     height: 100%;
     border: 0;
   }
-  .explore-link {
-    display: inline-block;
-    margin-top: 12px;
-    font-size: 15px;
+
+  /* About */
+  .about {
+    position: relative;
+    height: 100vh;
+    display: flex;
   }
-  @media (max-width: 860px) {
-    .explore-frame {
-      aspect-ratio: 3 / 4;
-    }
+  .about-figure {
+    flex: none;
+    width: 50%;
+    padding: 15px 0 15px 15px;
+  }
+  .about-box {
+    position: relative;
+    height: 100%;
+    border: 1px solid #000;
+    overflow: hidden;
+  }
+  .lines,
+  .about-words {
+    position: absolute;
+    inset: 0;
+  }
+  .lines {
+    display: flex;
+    flex-direction: column;
+  }
+  .diag {
+    flex: 1 0 0;
+    background: linear-gradient(to bottom left, transparent calc(50% - 1px), #000 50%, transparent calc(50% + 0.5px));
+  }
+  .hline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: #000;
+  }
+  .hline.mid {
+    top: 50%;
+  }
+  .circle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    aspect-ratio: 1;
+    border: 1px solid #000;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .circle.big {
+    width: min(100%, 100vh - 30px);
+  }
+  .circle.small {
+    width: min(50%, 50vh - 15px);
+  }
+  .ticks {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .ticks i {
+    width: 10px;
+    height: 1px;
+    background: #000;
+  }
+  .about-words {
+    display: flex;
+    flex-direction: column;
+    color: #fff;
+    text-align: center;
+    font-size: clamp(22px, 2.5vw, 35px);
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+  .about-words p {
+    flex: 1 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .about-text {
+    position: relative;
+    flex: 1 0 0;
+    min-width: 0;
+    padding: var(--gap) var(--gap) var(--gap) 45px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+  }
+  .about-text p {
+    position: relative;
+    z-index: 1;
+    flex: 1 0 0;
   }
 
-  /* Colors */
-  .colors,
-  .specs {
-    margin-top: clamp(56px, 8vw, 110px);
+  /* Contact */
+  .contact {
+    position: relative;
+    min-height: 100vh;
+    padding: 60px var(--gap);
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
-  .color-grid {
-    list-style: none;
-    margin: 0 0 16px;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: clamp(10px, 1.6vw, 24px);
-  }
-  .color-grid figure {
-    margin: 0 0 10px;
-    aspect-ratio: 4 / 5;
-  }
-  @media (max-width: 700px) {
-    .color-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  /* Datasheet: bold term, dotted lines, number on the right */
-  .specs dl {
-    margin: 0;
-  }
-  .row {
-    display: grid;
-    grid-template-columns: minmax(140px, 1fr) 2fr auto;
+  form {
+    position: relative;
+    z-index: 4;
+    width: 100%;
+    max-width: 540px;
+    display: flex;
+    flex-direction: column;
     gap: 20px;
-    align-items: baseline;
-    padding: 14px 0;
-    border-bottom: 1px dotted var(--muted);
   }
-  .row dt {
-    font-weight: 600;
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
   }
-  .row dd {
-    margin: 0;
-  }
-  .row-num {
-    font-family: var(--mono);
-    font-size: 14px;
-    color: var(--muted);
-  }
-  @media (max-width: 600px) {
-    .row {
-      grid-template-columns: 1fr auto;
-    }
-    .row dd {
-      grid-column: 1 / 2;
-    }
-  }
-
-  /* Statement */
-  .statement {
-    margin: clamp(64px, 9vw, 120px) 0 0;
-    padding: 0;
-    max-width: 22em;
-    font-family: var(--mono);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    font-size: clamp(22px, 2.6vw, 36px);
-    line-height: 1.2;
-  }
-  .statement p {
-    margin: 0 0 0.8em;
-  }
-
-  /* Studio gallery */
-  .studio-lead {
-    margin: 0 0 clamp(28px, 4vw, 48px);
-  }
-  .gallery {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: clamp(10px, 1.6vw, 24px);
-  }
-  .gallery figure {
-    margin: 0;
-    aspect-ratio: 4 / 5;
-  }
-  @media (max-width: 700px) {
-    .gallery {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  /* Forms */
-  input,
+  input[type='text'],
+  input[type='email'],
   textarea {
     width: 100%;
+    padding: 12px;
     font: inherit;
-    font-size: 18px;
-    color: var(--ink);
-    background: transparent;
+    letter-spacing: inherit;
+    color: #fff;
+    background: rgba(187, 187, 187, 0.15);
     border: 0;
-    border-bottom: 1px dotted var(--muted);
-    padding: 10px 0;
-    border-radius: 0;
+    border-radius: 10px;
+  }
+  input[type='text'],
+  input[type='email'] {
+    height: 40px;
   }
   textarea {
+    min-height: 150px;
     resize: vertical;
   }
-  .newsletter {
-    margin-top: 28px;
-    max-width: 30em;
+  ::placeholder {
+    color: #999;
   }
-  .nl-row {
-    display: flex;
-    gap: 12px;
-    align-items: end;
-    margin: 6px 0 10px;
+  .check {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
   }
-  .contact {
-    display: grid;
-    gap: 22px;
+  .check input {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    border-radius: 4px;
+    background: rgba(187, 187, 187, 0.15);
+    cursor: pointer;
   }
-  .contact label {
-    display: grid;
-    gap: 4px;
+  .check input:checked {
+    background: #fff;
+    box-shadow: inset 0 0 0 4px #333;
   }
-  .contact .btn {
-    justify-self: start;
+  button {
+    height: 40px;
+    font: inherit;
+    letter-spacing: inherit;
+    color: #fff;
+    background: #333;
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #444;
+  }
+  .note {
+    text-align: center;
+  }
+
+  /* Tablet und Handy: untereinander */
+  @media (max-width: 809px) {
+    .hero-img {
+      object-position: 64.6% 59%;
+    }
+    .roomie {
+      height: auto;
+    }
+    .roomie-top {
+      flex: none;
+      flex-direction: column;
+    }
+    .roomie-grid,
+    .roomie-text {
+      flex: none;
+    }
+    .roomie-grid {
+      grid-template-columns: 1fr;
+      grid-template-rows: none;
+    }
+    .roomie-grid img {
+      aspect-ratio: 4 / 5;
+    }
+    .roomie-grid img:nth-child(n + 2) {
+      display: none;
+    }
+    .roomie-wide {
+      height: 70vh;
+      flex: none;
+    }
+    .explore {
+      height: 90vh;
+      padding: 15px;
+    }
+    .about {
+      height: auto;
+      flex-direction: column;
+    }
+    .about-figure {
+      width: 100%;
+      height: 100vh;
+      padding: 15px;
+    }
+    .about-text {
+      padding: var(--gap);
+    }
+    .about-text p {
+      flex: none;
+    }
   }
 </style>

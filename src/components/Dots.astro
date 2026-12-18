@@ -1,0 +1,39 @@
+---
+// Punktraster wie auf der bisherigen Seite: Reihen mit 2 oder 3 Punkten, gleichmäßig über die Höhe verteilt.
+interface Props {
+  rows?: number[];
+  color?: 'black' | 'white';
+}
+const { rows = [3], color = 'black' } = Astro.props;
+---
+
+<div class:list={['dots', color]} aria-hidden="true">
+  {rows.map((n) => <div class="dots-row">{Array.from({ length: n }, () => <i />)}</div>)}
+</div>
+
+<style>
+  .dots {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  .dots-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #000;
+  }
+  .white i {
+    background: #fff;
+  }
+</style>

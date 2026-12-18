@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+// Text von der bisherigen Website übernommen.
+---
+
+<Base title="Impressum – House of Worship">
+  <article class="legal">
+<p>Impressum</p>
+<p>Maximilian Pfeifer und Jan Roos GbR Heinrich-Müller-Str. 5 90530 Wendelstein</p>
+<p>Kontakt</p>
+<p>Telefon: 0151/700839391<br>E-Mail: info@house-of-worship.com</p>
+<p>Umsatzsteuer-ID</p>
+<p>Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz: DE3346510249</p>
+<p>Verbraucherstreitbeilegung/Universalschlichtungsstelle</p>
+<p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+    <p><a href="/">Home</a></p>
+  </article>
+</Base>
+
+<style>
+  .legal {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 60px 30px;
+  }
+  .legal :global(p),
+  .legal :global(ul),
+  .legal :global(ol) {
+    margin: 0 0 1.2em;
+  }
+  .legal :global(p:first-child) {
+    font-size: 35px;
+    letter-spacing: -0.04em;
+    margin-bottom: 1em;
+  }
+</style>

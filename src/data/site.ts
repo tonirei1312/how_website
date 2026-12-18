@@ -1,37 +1,34 @@
-// Inhalte an einer Stelle. Werte mit "TODO" sind noch nicht bestätigt.
+// Inhalte an einer Stelle. Texte entsprechen der bisherigen Website (Framer).
 
 export const site = {
   name: 'House of Worship',
-  short: 'H.O.W',
-  claim: 'The art of taking time.',
+  title: 'House of Worship – The art of taking time',
+  description:
+    'H.O.W designs speakers and sound spaces that create powerful emotional connections. Creating products and concepts designed to focus on what matters – and truly appreciate it.',
   email: 'info@house-of-worship.com',
-  instagram: 'house__of__worship',
+  // Interaktives 3D-Modell mit technischen Zeichnungen (eigene Cloudflare-App)
   demoUrl: 'https://how-roomie-demo.max-e44.workers.dev/',
 };
 
 export const roomie = {
-  kind: 'Active two-way loudspeaker',
+  name: 'Roomie',
   intro: [
-    'Roomie won’t disappear into corners. It will stay visible, holding space, and giving it back through sound.',
-    'It was built to be present. In its size, in its shape, in its tone. Designed with clarity and care, Roomie doesn’t ask for attention, but invites it, gently.',
+    'Roomie won’t disappear into corners.',
+    'It will stay visible — holding space, and giving it back through sound. It was built to be present. In its size, in its shape, in its tone. Designed with clarity and care, Roomie doesn’t ask for attention — but invites it, gently.',
   ],
-  // TODO: Werte bestätigen. Live-Seite/Booklet und Roomie-Demo widersprechen sich
-  // (Hochtöner, Verstärker, Maße). Hier stehen vorerst die Werte aus der Demo.
-  specs: [
-    ['System', 'Active two-way'],
-    ['High frequencies', '18Sound ND1090, waxed cast concrete horn'],
-    ['Mid / low frequencies', '12” Beyma 12LX60V2'],
-    ['Amplifier / DSP', 'Hypex FusionAmp FA123'],
-    ['Enclosure', 'Valchromat, rear-ported bass reflex'],
-    ['Stand', 'Black powder-coated steel or stainless steel'],
-    ['Size (W × H × D)', '400 × 951 × 357 mm'],
+  features: [
+    'Custom Concrete Horn',
+    '1” Radian Compression Driver',
+    'Hypex Amping 600w, Fully DSP controlled',
+    '12” Beyma 12x60 v2 Woofer',
+    'Valchromat Enclosure',
+    'Stainless Steel / Powder Coated Stand',
+    '115x40x37 cm (HxWxD)',
   ],
-  // TODO: Preis bestätigen (Booklet: 8.799 € / Paar, Live-Seite: upon request).
-  price: 'Price on request',
-  colors: [
-    { name: 'White', img: 'color-white' },
-    { name: 'Red', img: 'color-red' },
-    { name: 'Black', img: 'color-black' },
-    { name: 'Grey', img: 'color-grey' },
-  ],
+  price: 'Upon request',
 };
+
+export const about = [
+  'A House of Worship inspires spiritual experiences through rituals and practices. Similarly, we believe music and sound can create powerful emotional connections. We design spaces and objects that bring these meaningful experiences into everyday life. Great sound does not save the world but makes it better still. We find beauty in focusing on sound and music because it‘s both simple and meaningful. This focus lets us put all our energy and creativity into our work, which we do with joy and confidence.',
+  'Many speakers today follow a tradition shaped by classic British studio monitors, where neutrality was the primary goal. Others draw from the world of vintage American cinema and theatre systems – like Altec or Onken – where large multicell horns and tube amplification define a more colored, emotional sound. Our sound originates in the electronic music festival. Vibrant, holographic, and large. Everything sounds great on our systems, but we design for the music of today.',
+];
