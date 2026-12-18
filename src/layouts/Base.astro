@@ -1,0 +1,135 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${site.name} – ${site.claim.replace('.', '')}`,
+  description = 'House of Worship makes speakers for listening. Roomie, an active loudspeaker with a concrete horn.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/images/roomie-white.webp" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="sr-only" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap bar">
+        <a href="/" class="brand" aria-label="House of Worship, home">
+          <span class="mark">H.O.W</span>
+          <span class="brand-name">House of Worship</span>
+        </a>
+        <nav aria-label="Main">
+          <a href="/#roomie">Roomie</a>
+          <a href="/#about">About</a>
+          <a href="/#listening">Listening</a>
+          <a href="/#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <hr class="dotted" />
+        <div class="foot">
+          <span class="label">{site.short} · {site.claim}</span>
+          <span class="foot-links">
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+            <a href={`https://www.instagram.com/${site.instagram}/`} rel="noopener">Instagram</a>
+            <a href="/impressum">Impressum</a>
+            <a href="/datenschutz">Datenschutz</a>
+          </span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: color-mix(in srgb, var(--paper) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px dotted var(--line);
+  }
+  .bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 64px;
+  }
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    text-decoration: none;
+  }
+  .mark {
+    font-weight: 600;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+  }
+  .brand-name {
+    font-size: 15px;
+    color: var(--muted);
+  }
+  nav {
+    display: flex;
+    gap: clamp(14px, 2.4vw, 32px);
+  }
+  nav a {
+    font-family: var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-size: 14px;
+    text-decoration: none;
+  }
+  nav a:hover {
+    text-decoration: underline;
+  }
+  @media (max-width: 640px) {
+    .brand-name {
+      display: none;
+    }
+    nav a {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+    }
+  }
+  .site-footer {
+    padding: 40px 0 56px;
+  }
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 22px;
+    font-size: 15px;
+  }
+  .foot-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+  }
+</style>
